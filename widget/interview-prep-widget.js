@@ -6,6 +6,7 @@
 const OWNER = "Feirzen";
 const REPO = "interview-prep";
 const SITE = "https://feirzen.github.io/interview-prep/";
+const OPEN_URL = "https://interview-prep.wills-steven02.workers.dev/"; // where taps go (data still loads from SITE)
 const SCRIPT_NAME = "Interview Prep";
 const KEY = "interview-prep-token";
 const EVENTS = [
@@ -150,7 +151,7 @@ async function buildWidget() {
   const w = new ListWidget();
   w.backgroundColor = C.bg;
   w.setPadding(12, 14, 12, 14);
-  w.url = `${SITE}#play-${tr.id}`;
+  w.url = `${OPEN_URL}#play-${tr.id}`;
 
   // top row: date + title, days on the right
   const top = w.addStack();
@@ -187,7 +188,7 @@ async function buildWidget() {
   // main: play
   const main = w.addStack();
   main.centerAlignContent();
-  main.url = `${SITE}#play-${tr.id}`;
+  main.url = `${OPEN_URL}#play-${tr.id}`;
   const play = main.addImage(SFSymbol.named("play.circle.fill").image);
   play.tintColor = C.accent;
   play.imageSize = new Size(fam === "small" ? 34 : 42, fam === "small" ? 34 : 42);
