@@ -5,8 +5,8 @@
 
 const OWNER = "Feirzen";
 const REPO = "interview-prep";
-const SITE = "https://feirzen.github.io/interview-prep/";
-const OPEN_URL = "https://interview-prep.wills-steven02.workers.dev/"; // where taps go (data still loads from SITE)
+const DATA_URL = "https://raw.githubusercontent.com/Feirzen/interview-prep/main/"; // tracks list (public repo, keeps working after GitHub Pages is off)
+const OPEN_URL = "https://interview-prep.wills-steven02.workers.dev/"; // where taps go
 const SCRIPT_NAME = "Interview Prep";
 const KEY = "interview-prep-token";
 const EVENTS = [
@@ -38,7 +38,7 @@ function token() { return Keychain.contains(KEY) ? Keychain.get(KEY) : ""; }
 
 async function loadTracks() {
   try {
-    const r = new Request(SITE + "tracks.json?t=" + Date.now());
+    const r = new Request(DATA_URL + "tracks.json?t=" + Date.now());
     const t = await r.loadJSON();
     const slim = t.map(x => ({ id: x.id, date: x.date, title: x.title, type: x.type, dur: x.dur }));
     fm.writeString(cacheFile, JSON.stringify(slim));
